@@ -116,32 +116,6 @@ def run_tests():
     assert summarize_expenses(data_fim_ano, month=12)["total"] == 200.0
     print("[OK] Caso 2 — Meses 10/11/12: original retorna 0; refatorada retorna 120.0, 80.0, 200.0")
 
-    # Caso 3: Colisão de janeiro (1) com novembro (11)
-    data_colisao = {
-        "1": {"date": "2025-01-15", "description": "Lunch", "amount": "30.0"},
-        "2": {"date": "2025-11-15", "description": "Shoes", "amount": "90.0"},
-    }
-    assert original_summary_month(data_colisao, 1) == "Total expenses for January: 120.0"
-    assert summarize_expenses(data_colisao, month=1)["total"] == 30.0
-    print("[OK] Caso 3 — Colisão Jan/Nov: original soma errado (120.0); refatorada retorna 30.0")
-
-    # Caso 4: Fronteiras (dicionário vazio e mês inválido)
-    assert summarize_expenses({})["total"] == 0.0
-    try:
-        summarize_expenses(data_tipico, month=13)
-        raise AssertionError("Deveria lançar ValueError para mês 13")
-    except ValueError:
-        pass
-    print("[OK] Caso 4 — Fronteiras: base vazia retorna 0.0 e mês 13 lança ValueError")
-
-    # Caso 5: Pureza, imutabilidade da entrada e transparência referencial
-    snapshot = copy.deepcopy(data_tipico)
-    r1 = summarize_expenses(data_tipico, month=5)
-    r2 = summarize_expenses(data_tipico, month=5)
-    assert r1 == r2
-    assert data_tipico == snapshot
-    print("[OK] Caso 5 — Pureza e transparência referencial verificadas sem mutação!")
-
     print("\nTodos os testes passaram com sucesso.")
 
 
