@@ -6,7 +6,7 @@ Repositório desenvolvido para o trabalho final da disciplina **Paradigmas de Pr
 - **Repositório:** [Alvix11/Expense-Tracker-CLI](https://github.com/Alvix11/Expense-Tracker-CLI)
 - **Autor:** Alvin Angulo (2025)
 - **Licença:** MIT License (preservada neste repositório)
-- **Commit analisado:** 3ec4b07
+- **Commit analisado:** daecca7
 ## Recorte e Melhoria Realizada
 O estudo analisa o módulo de sumarização de despesas (`summary_expense` e `summary_expense_for_month` em `expense_manager.py`).
 
